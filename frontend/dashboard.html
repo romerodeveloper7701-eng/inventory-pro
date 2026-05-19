@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Pro - Tienda El Sol Dashboard</title>
+    <style>
+        /* --- ESTILOS CSS (El Maquillaje) --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #f6f8fb; color: #202124; display: flex; min-height: 100vh; }
+        
+        /* Barra Lateral */
+        .sidebar { width: 260px; background-color: white; border-right: 1px solid #dadce0; display: flex; flex-direction: column; padding: 30px; }
+        .logo-container { font-size: 22px; font-weight: bold; color: #1a73e8; margin-bottom: 50px; display: flex; align-items: center; }
+        .logo-container svg { fill: #1a73e8; width: 24px; height: 24px; margin-right: 10px; }
+        .nav-link { text-decoration: none; color: #5f6368; font-size: 15px; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; transition: 0.2s; }
+        .nav-link:hover { background-color: #f1f3f4; }
+        .nav-link.active { color: #1a73e8; background-color: #e8f0fe; font-weight: 600; }
+        
+        /* Contenido */
+        .contenido-principal { flex: 1; padding: 40px; }
+        h2.titulo-seccion { font-size: 20px; margin-bottom: 30px; color: #202124; }
+        
+        /* Tarjetas Superiores */
+        .grid-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 30px; }
+        .tarjeta-kpi { background-color: white; padding: 25px; border-radius: 12px; border: 1px solid #dadce0; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; }
+        .cabecera-tarjeta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+        .etiqueta-kpi { font-size: 14px; color: #5f6368; margin-bottom: 5px; }
+        .valor-kpi { font-size: 32px; font-weight: bold; color: #202124; }
+        .cambio-kpi { font-size: 13px; display: flex; align-items: center; }
+        .cambio-kpi.positivo { color: #137333; }
+        .cambio-kpi.alerta { color: #d93025; }
+        .contenedor-icono { width: 48px; height: 48px; border-radius: 12px; display: flex; justify-content: center; align-items: center; }
+        .contenedor-icono svg { width: 24px; height: 24px; }
+        .icono-azul { background-color: #e8f0fe; fill: #1a73e8; }
+        .icono-rojo { background-color: #fce8e6; fill: #d93025; }
+        .icono-verde { background-color: #e6f4ea; fill: #137333; }
+        
+        /* Recomendaciones */
+        .tarjeta-recomendaciones { background-color: white; padding: 25px; border-radius: 12px; border: 1px solid #dadce0; box-shadow: 0 4px 10px rgba(0,0,0,0.03); margin-bottom: 30px; }
+        .cabecera-seccion { display: flex; align-items: center; margin-bottom: 20px; }
+        .cabecera-seccion .icono-estrellita { background-color: #e6f4ea; width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; margin-right: 12px; }
+        .cabecera-seccion .icono-estrellita svg { fill: #137333; width: 20px; height: 20px; }
+        .cabecera-seccion h3 { font-size: 16px; color: #202124; }
+        .cabecera-seccion p { font-size: 13px; color: #5f6368; }
+        .item-recomendacion { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #dadce0; }
+        .item-recomendacion:last-child { border-bottom: none; }
+        .item-recomendacion p { font-size: 14px; color: #202124; }
+        .item-recomendacion p.stock-tiempo { font-size: 12px; color: #5f6368; }
+        .datos-pedido { display: flex; align-items: center; }
+        .datos-pedido p.etiqueta-pedir { font-size: 12px; color: #5f6368; margin-right: 15px; }
+        .datos-pedido span.unidades-pedir { font-size: 14px; font-weight: bold; color: #137333; margin-right: 20px; }
+        .btn-detalle { background-color: #137333; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .btn-detalle:hover { background-color: #0d5c28; }
+        
+        /* Contenedor Gráfica */
+        .grafica-container { background-color: white; padding: 25px; border-radius: 12px; border: 1px solid #dadce0; box-shadow: 0 4px 10px rgba(0,0,0,0.03); height: 200px; display: flex; justify-content: center; align-items: center; color: #5f6368; font-size: 14px; margin-bottom: 30px; }
+
+        /* Estilos de la nueva Tabla */
+        table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 15px; }
+        th { background-color: #f8f9fa; color: #5f6368; font-weight: 600; padding: 15px; border-bottom: 2px solid #dadce0; }
+        td { padding: 15px; border-bottom: 1px solid #dadce0; color: #3c4043; }
+        tr:hover { background-color: #f8f9fa; }
+        .etiqueta-stock { background-color: #e6f4ea; color: #137333; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-container">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 3H3c-.55 0-1 .45-1 1v12c0 .55.45 1 1 1h18c.55 0 1-.45 1-1V8c0-.55-.45-1-1-1zM4 18V9h16v9H4zm8-7H6v4h6v-4z"/></svg>
+            InvePro
+        </div>
+        <a href="#" class="nav-link active">🏠 Dashboard</a>
+        <a href="#" class="nav-link">📦 Mi Inventario</a>
+        <a href="#" class="nav-link">🛒 Ventas</a>
+        <a href="#" class="nav-link">⚙️ Configuración</a>
+    </div>
+
+    <div class="contenido-principal">
+        <h2 class="titulo-seccion">Tienda El Sol</h2>
+
+        <div class="grid-tarjetas">
+            <div class="tarjeta-kpi">
+                <div class="cabecera-tarjeta">
+                    <div>
+                        <p class="etiqueta-kpi">Ventas de hoy</p>
+                        <p class="valor-kpi">$8,500</p>
+                    </div>
+                    <div class="contenedor-icono icono-azul">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    </div>
+                </div>
+                <p class="cambio-kpi positivo">+12% vs ayer</p>
+            </div>
+            
+            <div class="tarjeta-kpi">
+                <div class="cabecera-tarjeta">
+                    <div>
+                        <p class="etiqueta-kpi">Productos bajo stock</p>
+                        <p class="valor-kpi" id="kpi-bajo-stock">...</p>
+                    </div>
+                    <div class="contenedor-icono icono-rojo" id="icono-alerta-stock">
+                        <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                    </div>
+                </div>
+                <p class="cambio-kpi alerta" id="texto-alerta-stock">Cargando...</p>
+            </div>
+            
+            <div class="tarjeta-kpi">
+                <div class="cabecera-tarjeta">
+                    <div>
+                        <p class="etiqueta-kpi">Total productos</p>
+                        <p class="valor-kpi" id="kpi-total-productos">...</p> 
+                    </div>
+                    <div class="contenedor-icono icono-verde">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4v16h16V4zm-2 14H6v-2h12v2zm0-4H6v-2h12v4zm0-4H6V6h12v2z"/></svg>
+                    </div>
+                </div>
+                <p class="cambio-kpi positivo">En inventario</p>
+            </div>
+        </div>
+
+        <div class="tarjeta-recomendaciones">
+            <div class="cabecera-seccion">
+                <div class="icono-estrellita">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z"/></svg>
+                </div>
+                <div>
+                    <h3>Recomendaciones inteligentes</h3>
+                    <p>Te sugerimos pedir estos productos pronto</p>
+                </div>
+            </div>
+            <div class="item-recomendacion">
+                <div>
+                    <p>Papel higiénico - 4 pack</p>
+                    <p class="stock-tiempo">Stock para 5 días más</p>
+                </div>
+                <div class="datos-pedido">
+                    <p class="etiqueta-pedir">Pedir</p>
+                    <span class="unidades-pedir">25 unidades</span>
+                    <button class="btn-detalle">Ver detalle</button>
+                </div>
+            </div>
+            <div class="item-recomendacion">
+                <div>
+                    <p>Jabón de manos líquido 250ml</p>
+                    <p class="stock-tiempo">Stock para 3 días más</p>
+                </div>
+                <div class="datos-pedido">
+                    <p class="etiqueta-pedir">Pedir</p>
+                    <span class="unidades-pedir">15 unidades</span>
+                    <button class="btn-detalle">Ver detalle</button>
+                </div>
+            </div>
+        </div> 
+
+        <div class="grafica-container">
+            Aquí dibujaremos la gráfica de "Ventas últimos 7 días"
+        </div>
+
+        <div class="tarjeta-kpi">
+            <h2 class="titulo-seccion" style="margin-bottom: 10px;">📦 Inventario Actual</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre del Producto</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Min. Stock</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-productos">
+                    </tbody>
+            </table>
+        </div>
+
+    </div> 
+
+    <script>
+        async function cargarDatosReales() {
+            try {
+                const respuesta = await fetch("http://127.0.0.1:8000/productos/");
+                const listaProductos = await respuesta.json();
+                
+                // 1. Total de productos
+                document.getElementById("kpi-total-productos").innerText = listaProductos.length;
+                
+                let contadorAlertas = 0; 
+                const cuerpoTabla = document.getElementById("cuerpo-tabla-productos");
+                cuerpoTabla.innerHTML = ""; 
+                
+                // 2. Llenar tabla y contar alertas
+                listaProductos.forEach(producto => {
+                    if (producto.stock <= producto.min_stock) {
+                        contadorAlertas = contadorAlertas + 1; 
+                    }
+
+                    const filaHTML = `
+                        <tr>
+                            <td>${producto.id}</td>
+                            <td><strong>${producto.name}</strong></td>
+                            <td>$${producto.price}</td>
+                            <td><span class="etiqueta-stock">${producto.stock}</span></td>
+                            <td>${producto.min_stock}</td>
+                        </tr>
+                    `;
+                    cuerpoTabla.innerHTML += filaHTML;
+                });
+
+                // 3. Inyectar número de alertas
+                document.getElementById("kpi-bajo-stock").innerText = contadorAlertas;
+
+                // 4. LÓGICA VISUAL (Texto e Ícono)
+                const elementoTexto = document.getElementById("texto-alerta-stock");
+                const contenedorIcono = document.getElementById("icono-alerta-stock");
+                
+                const iconoPalomita = `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+                const iconoPeligro = `<svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>`;
+
+                if (contadorAlertas === 0) {
+                    elementoTexto.innerText = "Todo en orden";
+                    elementoTexto.classList.remove("alerta");
+                    elementoTexto.classList.add("positivo");
+                    
+                    contenedorIcono.classList.remove("icono-rojo");
+                    contenedorIcono.classList.add("icono-verde");
+                    contenedorIcono.innerHTML = iconoPalomita;
+                } else {
+                    elementoTexto.innerText = "Requieren atención";
+                    elementoTexto.classList.remove("positivo");
+                    elementoTexto.classList.add("alerta");
+                    
+                    contenedorIcono.classList.remove("icono-verde");
+                    contenedorIcono.classList.add("icono-rojo");
+                    contenedorIcono.innerHTML = iconoPeligro;
+                }
+
+            } catch (error) {
+                console.error("El mensajero tropezó en el camino:", error);
+            }
+        }
+
+        cargarDatosReales();
+    </script>
+</body>
+</html>

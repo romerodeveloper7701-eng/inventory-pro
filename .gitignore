@@ -1,0 +1,9 @@
+# Ignorar entornos virtuales de Python
+venv/
+__pycache__/
+
+# Ignorar bases de datos locales
+*.db
+
+# Ignorar archivos del sistema operativo
+.DS_Store

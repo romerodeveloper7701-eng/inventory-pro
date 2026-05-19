@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Pro - Iniciar Sesión</title>
+    <style>
+        /* --- ESTILOS CSS (El Maquillaje) --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* El color azul/gris clarito del fondo de tu diseño */
+            background-color: #eaf1fa; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .tarjeta-login {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* El cuadrito azul del logo */
+        .contenedor-icono {
+            background-color: #1a73e8;
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .contenedor-icono svg {
+            fill: white;
+            width: 32px;
+            height: 32px;
+        }
+
+        h1 {
+            color: #202124;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .grupo-input {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .grupo-input label {
+            display: block;
+            font-size: 13px;
+            color: #3c4043;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .envoltura-input {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Íconos grises dentro de las cajas de texto */
+        .envoltura-input svg {
+            position: absolute;
+            left: 14px;
+            fill: #9aa0a6;
+            width: 18px;
+            height: 18px;
+        }
+
+        .grupo-input input {
+            width: 100%;
+            padding: 12px 12px 12px 40px; /* El 40px es para hacerle espacio al ícono */
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #202124;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .grupo-input input:focus {
+            border-color: #1a73e8; /* Se pinta azul al hacer clic */
+        }
+
+        .btn-login {
+            width: 100%;
+            background-color: #1a73e8; /* El azul vibrante de tu botón */
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #1557b0;
+        }
+
+        .pie-pagina {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #5f6368;
+        }
+
+        .pie-pagina a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .pie-pagina a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-login">
+        
+        <div class="contenedor-icono">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 4H4v2h16V4zm1 3H3c-.55 0-1 .45-1 1v12c0 .55.45 1 1 1h18c.55 0 1-.45 1-1V8c0-.55-.45-1-1-1zM4 18V9h16v9H4zm8-7H6v4h6v-4z"/>
+            </svg>
+        </div>
+
+        <h1>Inventory Pro</h1>
+        <p class="subtitulo">Controla tu inventario inteligentemente</p>
+        
+        <div class="grupo-input">
+            <label>Correo electrónico</label>
+            <div class="envoltura-input">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <input type="email" placeholder="tu@email.com">
+            </div>
+        </div>
+        
+        <div class="grupo-input">
+            <label>Contraseña</label>
+            <div class="envoltura-input">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                <input type="password" placeholder="••••••••">
+            </div>
+        </div>
+        
+        <a href="dashboard.html" style="text-decoration: none;">
+            <button class="btn-login">Iniciar sesión</button>
+        </a>
+        
+        <div class="pie-pagina">
+            ¿No tienes cuenta? <a href="#">Crear cuenta</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
